@@ -13,7 +13,7 @@ if (!email || !password) {
 }
 
 async function login() {
-  console.log(`\n🔐 Fazendo login para: ${email}\n`);
+  console.log(`\n Fazendo login para: ${email}\n`);
 
   const res = await fetch(
     `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
@@ -31,18 +31,18 @@ async function login() {
 
   if (!res.ok) {
     console.error(
-      "❌ Erro no login:",
+      " Erro no login:",
       data.error_description || data.msg || JSON.stringify(data)
     );
     process.exit(1);
   }
 
-  console.log("✅ Login realizado com sucesso!\n");
-  console.log("🔑 Seu ACCESS_TOKEN:");
+  console.log(" Login realizado com sucesso!\n");
+  console.log(" Seu ACCESS_TOKEN:");
   console.log("─".repeat(60));
   console.log(data.access_token);
   console.log("─".repeat(60));
-  console.log("\n📋 Copie o token acima e use no programa principal:");
+  console.log("\n Copie o token acima e use no programa principal:");
   console.log(`   node index.js "${data.access_token}"\n`);
 }
 
