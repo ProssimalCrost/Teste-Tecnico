@@ -270,13 +270,13 @@ async function main() {
   }
 
   // 3. Enriquecer dados
-  console.log("🔍 Fazendo matching dos municípios...\n");
+  console.log(" Fazendo matching dos municípios...\n");
   const enriched = enrichData(inputRows, ibgeMunicipios);
 
   // Imprime resultado do matching
   for (const row of enriched) {
     const icon =
-      row.status === "OK" ? "✅" : row.status === "AMBIGUO" ? "⚠️ " : "❌";
+      row.status === "OK" ? "X" : row.status === "AMBIGUO" ? "! " : "X";
     console.log(
       `  ${icon} "${row.municipio_input}" → "${row.municipio_ibge || "não encontrado"}" [${row.status}]`
     );
