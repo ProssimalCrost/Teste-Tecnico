@@ -179,7 +179,7 @@ function writeCsv(rows, filePath) {
     ].join(",")
   );
   fs.writeFileSync(filePath, [header, ...lines].join("\n"), "utf-8");
-  console.log(`💾 resultado.csv gerado em: ${filePath}`);
+  console.log(` resultado.csv gerado em: ${filePath}`);
 }
 
 // ─── 6. Calcular estatísticas ────────────────────────────────────────────────
@@ -213,7 +213,7 @@ function calcStats(rows) {
 
 // ─── 7. Enviar para a API de correção ────────────────────────────────────────
 async function submitStats(stats, accessToken) {
-  console.log("\n📤 Enviando estatísticas para a API de correção...");
+  console.log("\n Enviando estatísticas para a API de correção...");
 
   const res = await fetch(EDGE_URL, {
     method: "POST",
@@ -228,16 +228,16 @@ async function submitStats(stats, accessToken) {
   const data = await res.json();
 
   if (!res.ok) {
-    console.error("❌ Erro ao enviar:", JSON.stringify(data, null, 2));
+    console.error(" Erro ao enviar:", JSON.stringify(data, null, 2));
     return;
   }
 
-  console.log("\n🎉 ─── RESULTADO DA CORREÇÃO ───────────────────────────");
-  console.log(`   📧 E-mail  : ${data.email}`);
-  console.log(`   🏆 Score   : ${data.score}`);
-  console.log(`   💬 Feedback: ${data.feedback}`);
+  console.log("\n ─── RESULTADO DA CORREÇÃO ───────────────────────────");
+  console.log(`    E-mail  : ${data.email}`);
+  console.log(`    Score   : ${data.score}`);
+  console.log(`    Feedback: ${data.feedback}`);
   if (data.components) {
-    console.log("\n   📊 Componentes:");
+    console.log("\n    Componentes:");
     for (const [key, val] of Object.entries(data.components)) {
       console.log(`      ${key}: ${JSON.stringify(val)}`);
     }
@@ -249,23 +249,23 @@ async function submitStats(stats, accessToken) {
 async function main() {
   const accessToken = process.argv[2];
   if (!accessToken) {
-    console.error("❌ Uso: node index.js SEU_ACCESS_TOKEN");
+    console.error(" Uso: node index.js SEU_ACCESS_TOKEN");
     console.error("   Obtenha o token com: node login.js SEU_EMAIL SUA_SENHA");
     process.exit(1);
   }
 
-  console.log("🚀 Iniciando processamento...\n");
+  console.log(" Iniciando processamento...\n");
 
   // 1. Ler CSV de entrada
   const inputRows = readInputCsv(INPUT_FILE);
-  console.log(`📂 ${inputRows.length} municípios lidos do input.csv`);
+  console.log(` ${inputRows.length} municípios lidos do input.csv`);
 
   // 2. Buscar IBGE
   let ibgeMunicipios;
   try {
     ibgeMunicipios = await fetchIbgeMunicipios();
   } catch (err) {
-    console.error("❌ Erro ao buscar API do IBGE:", err.message);
+    console.error(" Erro ao buscar API do IBGE:", err.message);
     process.exit(1);
   }
 
@@ -288,7 +288,7 @@ async function main() {
 
   // 5. Calcular e imprimir estatísticas
   const stats = calcStats(enriched);
-  console.log("\n📊 ─── ESTATÍSTICAS ────────────────────────────────────");
+  console.log("\n ─── ESTATÍSTICAS ────────────────────────────────────");
   console.log(`   Total municípios  : ${stats.total_municipios}`);
   console.log(`   Total OK          : ${stats.total_ok}`);
   console.log(`   Não encontrados   : ${stats.total_nao_encontrado}`);
@@ -305,6 +305,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("❌ Erro inesperado:", err);
+  console.error(" Erro inesperado:", err);
   process.exit(1);
 });
