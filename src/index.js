@@ -73,11 +73,11 @@ function readInputCsv(filePath) {
 
 // ─── 2. Buscar todos os municípios do IBGE ───────────────────────────────────
 async function fetchIbgeMunicipios() {
-  console.log("🌐 Buscando municípios do IBGE...");
+  console.log("Buscando municípios do IBGE...");
   const res = await fetch(IBGE_URL);
   if (!res.ok) throw new Error(`IBGE API error: ${res.status}`);
   const data = await res.json();
-  console.log(`✅ ${data.length} municípios carregados do IBGE.\n`);
+  console.log(` ${data.length} municípios carregados do IBGE.\n`);
   return data;
 }
 
